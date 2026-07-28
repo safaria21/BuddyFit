@@ -46,12 +46,8 @@ cleaned_chunks = preprocess_text(database_text) # Call the preprocess_text funct
 model = SentenceTransformer('all-MiniLM-L6-v2')
 
 def create_embeddings(text_chunks):
-  # Convert each text chunk into a vector embedding and store as a tensor
-  chunk_embeddings = model.encode(text_chunks, convert_to_tensor=True) # Replace ... with the text_chunks list
-    '''
-  print(chunk_embeddings)
-  print(chunk_embeddings.shape)
-    '''
+    # Convert each text chunk into a vector embedding and store as a tensor
+    chunk_embeddings = model.encode(text_chunks, convert_to_tensor=True) # Replace ... with the text_chunks list
     return chunk_embeddings
 
 chunk_embeddings = create_embeddings(cleaned_chunks) # Call the create_embeddings function and store the result in a new chunk_embeddings variable
