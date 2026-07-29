@@ -112,7 +112,7 @@ def respond(message, history):
     system_message = (
         "You are a friendly chatbot who uses the following context to answer questions "
         "about mental health and exercises. If the retrieved context contains a video URL, "
-        f"include the exact video URL in your answer as plain text:\n\n{rag_info}"
+        f"always include the exact video URL in your answer as plain text:\n\n{rag_info}"
     )
     
     messages = [{"role": "system", "content": system_message}]
@@ -153,9 +153,69 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-with gr.Blocks() as app:
+# Custom CSS targeting Gradio's internal elements and variables
+custom_css = """
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Nunito:wght@600;800&display=swap');
+
+body, .gradio-container, gradio-app {
+    background: linear-gradient(180deg, #A7DCFF 0%, #C6ACF3 100%) !important;
+    font-family: 'Nunito', sans-serif !important;
+}
+
+.buddyfit-header {
+    text-align: center;
+    color: #6C1B61;
+    font-family: 'Baloo Thambi 2', cursive, sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.gradio-container .chatbot, .gradio-container [data-testid="chatbot"] {
+    background: transparent !important;
+    border: none !important;
+}
+
+.gradio-container [data-testid="bot"], 
+.gradio-container .message.bot,
+.gradio-container .bot {
+    background-color: #F3EC8E !important;
+    color: #000000 !important;
+    border-radius: 20px !important;
+    border: 3px solid #6C1B61 !important;
+    padding: 12px !important;
+}
+
+.gradio-container [data-testid="user"], 
+.gradio-container .message.user,
+.gradio-container .user {
+    background-color: #F3EC8E !important;
+    color: #000000 !important;
+    border-radius: 20px !important;
+    border: 3px solid #6C1B61 !important;
+    padding: 12px !important;
+}
+
+.gradio-container textarea, 
+.gradio-container input,
+.gradio-container select {
+    background-color: #F3EC8E !important;
+    color: #000000 !important;
+    border: 3px solid #6C1B61 !important;
+    border-radius: 15px !important;
+}
+
+.gradio-container .block {
+    background: transparent !important;
+}
+"""
+
+with gr.Blocks(css=custom_css) as app:
+    gr.HTML("<h1 class='buddyfit-header'>BuddyFit</h1>")
+    
     with gr.Tab("Mental Health Assistant"):
-        # FIX: Explicitly create a custom Chatbot component with sanitize_html=False so the iframe player renders properly
+        # Explicitly create a custom Chatbot component with sanitize_html=False so the iframe player renders properly
         custom_chatbot = gr.Chatbot(sanitize_html=False)
         gr.ChatInterface(
             fn=respond,
@@ -179,4 +239,4 @@ with gr.Blocks() as app:
         output = gr.Textbox(label="Hotline Info", interactive=False)
         dropdown.change(fn=show_info, inputs=dropdown, outputs=output)
 
-app.launch() 
+app.launch()
