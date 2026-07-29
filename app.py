@@ -179,4 +179,4 @@ with gr.Blocks() as app:
         output = gr.Textbox(label="Hotline Info", interactive=False)
         dropdown.change(fn=show_info, inputs=dropdown, outputs=output)
 
-app.launch()
+app.launch() 
