@@ -68,9 +68,28 @@ def respond(message, history):
     
     response = client.chat_completion(
         messages,
-        max_tokens=32769
+        max_tokens=32669
     )
+
+    
     return response.choices[0].message.content.strip()
+
+    def show_info(topic):
+    responses = {
+        "Mental Health Hotline": 988,
+        "U.S Center of Sports and Mental Health Website": https://mentalhealthandsport.org/,
+        "Student Helpline": 9318325049,
+        
+    }
+with gr.TabItem("Call a Hotline"): 
+    gr.Markdown(title_hotline)
+    #gr.Markdown(hotline_text)
+    dropdown = gr.Dropdown(choices=["Mental Health Hotline", "U.S Center of Sports and Mental Health Website", "Student Helpline"],
+                           label="Choose Your Hotline"
+                                  )
+
+        output = gr.Textbox(label="Hotline Info", interactive=False)
+    
 
 chatbot = gr.ChatInterface(respond)
 chatbot.launch()
