@@ -153,7 +153,7 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# Clean Pastel Theme (No Black Outlines, White Content Box Container)
+# Clean Pastel Theme with Yellow Hotline Fields
 custom_css = """
 /* Full Page Soft Pastel Gradient Background */
 body, .gradio-container, gradio-app {
@@ -226,16 +226,27 @@ body, .gradio-container, gradio-app {
     box-shadow: none !important;
 }
 
-/* Soft Pastel Input Box */
-.gradio-container textarea, 
-.gradio-container input,
-.gradio-container select {
+/* Chat Input Bar */
+.gradio-container textarea {
     background-color: #F8F9FA !important;
     color: #4A4A4A !important;
     border: none !important;
     border-radius: 14px !important;
     padding: 10px 14px !important;
-    box-shadow: inset 0px 1px 4px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Hotline Tab: Pastel Yellow Fields */
+.gradio-container .dropdown-container,
+.gradio-container [data-testid="dropdown"],
+.gradio-container .secondary-wrap,
+.gradio-container select,
+.gradio-container input,
+.gradio-container [data-testid="textbox"] textarea {
+    background-color: #FFF3B0 !important; /* Soft Pastel Yellow */
+    color: #4A4A4A !important;
+    border: none !important;
+    border-radius: 14px !important;
+    font-weight: 500 !important;
 }
 
 /* Remove default dark or bordered block backgrounds */
