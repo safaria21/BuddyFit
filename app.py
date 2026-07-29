@@ -44,7 +44,7 @@ with open("knowledge.txt", "r", encoding="utf-8") as file:
     database_text = file.read()
 
 def preprocess_text(text):
-    # UPDATED: Split by double newlines so entire entries (with video links) stay together as chunks
+    # Split by double newlines so entire entries (with video links) stay together as chunks
     chunks = text.strip().split("\n\n")
     cleaned_chunks = [chunk.strip() for chunk in chunks if chunk.strip()]
     return cleaned_chunks
@@ -77,15 +77,31 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
         
     return top_chunks
 
-# ADDED: Video Parser Function to turn links into HTML players
+# UPDATED: Video Parser Function to handle ?si= query parameters and render playable previews
 def format_video_previews(text):
-    # 1. Direct MP4 files or hosted video files
-    mp4_pattern = r'(https?://\S+\.(?:mp4|webm|ogg))'
-    text = re.sub(mp4_pattern, r'<br><video controls src="\1" style="max-width:100%; border-radius: 8px; margin-top: 8px;"></video><br>', text)
+    # Regex designed to match YouTube IDs (11 chars) with or without ?si= or extra parameters
+    youtube_pattern = r'(?:https?://)?(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]{11})(?:\?\S+)?'
     
-    # 2. Standard YouTube URLs (watch?v= or show shorts/embed)
-    youtube_pattern = r'(?:https?://)?(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]+)'
-    text = re.sub(youtube_pattern, r'<br><iframe width="100%" height="250" src="https://www.youtube.com/embed/\1" frameborder="0" allowfullscreen style="border-radius: 8px; margin-top: 8px;"></iframe><br>', text)
+    def yt_replacement(match):
+        video_id = match.group(1)
+        return (
+            f'\n\n<iframe width="100%" height="280" '
+            f'src="https://www.youtube-nocookie.com/embed/{video_id}" '
+            f'frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+            f'allowfullscreen style="border-radius: 10px; margin-top: 10px;"></iframe>\n'
+            f'[▶ Watch video on YouTube](https://www.youtube.com/watch?v={video_id})\n\n'
+        )
+
+    # Convert YouTube URLs to embedded players + backup link
+    text = re.sub(youtube_pattern, yt_replacement, text)
+    
+    # Direct MP4 / WebM / Ogg video links
+    mp4_pattern = r'(https?://\S+\.(?:mp4|webm|ogg))'
+    text = re.sub(
+        mp4_pattern, 
+        r'<br><video controls src="\1" style="max-width:100%; border-radius: 8px; margin-top: 8px;"></video><br>', 
+        text
+    )
     
     return text
 
@@ -95,8 +111,8 @@ def respond(message, history):
     
     system_message = (
         "You are a friendly chatbot who uses the following context to answer questions "
-        "about mental health. If the context contains video URLs, include the exact video URLs "
-        f"in your answer:\n\n{rag_info}"
+        "about mental health and exercises. If the retrieved context contains a video URL, "
+        f"always include the exact video URL in your answer:\n\n{rag_info}"
     )
     
     messages = [{"role": "system", "content": system_message}]
@@ -118,7 +134,7 @@ def respond(message, history):
     
     bot_text = response.choices[0].message.content.strip()
     
-    # UPDATED: Convert any video URLs in the chatbot output to playable video previews
+    # Convert YouTube links into playable embedded HTML previews
     return format_video_previews(bot_text)
 
 def show_info(topic):
@@ -135,7 +151,8 @@ def show_info(topic):
 
 with gr.Blocks() as app:
     with gr.Tab("Mental Health Assistant"):
-        gr.ChatInterface(fn=respond)
+        # Set type="messages" to support clean HTML/iframe rendering in Gradio
+        gr.ChatInterface(fn=respond, type="messages")
         
     with gr.Tab("Call a Hotline"): 
         gr.Markdown("## Helpline & Resource Directory")
