@@ -153,41 +153,30 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# Streamlined CSS for clean proportions, single borders, and centered layout
+# Clean CSS with full desktop width, standard system fonts, and polished Hotline UI
 custom_css = """
-@import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&family=Nunito:wght@600;800&display=swap');
-
-/* Page Background */
+/* Background Gradient */
 body, .gradio-container, gradio-app {
     background: linear-gradient(180deg, #A7DCFF 0%, #C6ACF3 100%) !important;
-    font-family: 'Nunito', sans-serif !important;
 }
 
-/* Center and constrain container width like a phone screen/card */
-.gradio-container {
-    max-width: 550px !important;
-    margin: 0 auto !important;
-    padding: 10px !important;
-}
-
-/* Header Title */
+/* App Title */
 .buddyfit-header {
     text-align: center;
     color: #6C1B61;
-    font-family: 'Baloo Thambi 2', cursive, sans-serif;
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 700;
-    margin-top: 5px;
-    margin-bottom: 10px;
+    margin-top: 10px;
+    margin-bottom: 15px;
 }
 
-/* Chatbot background transparent */
+/* Chatbot container transparent */
 .gradio-container .chatbot, .gradio-container [data-testid="chatbot"] {
     background: transparent !important;
     border: none !important;
 }
 
-/* Remove outer double borders on wrappers */
+/* Clear double-border wrapper styles */
 .gradio-container [data-testid="bot"], 
 .gradio-container [data-testid="user"],
 .gradio-container .message-row,
@@ -198,33 +187,40 @@ body, .gradio-container, gradio-app {
     padding: 0px !important;
 }
 
-/* Single clean border on actual text bubbles */
+/* Single clean border on speech bubbles */
 .gradio-container [data-testid="bot"] .message,
 .gradio-container [data-testid="user"] .message,
 .gradio-container .message {
     background-color: #F3EC8E !important;
     color: #000000 !important;
-    border-radius: 16px !important;
+    border-radius: 12px !important;
     border: 2px solid #6C1B61 !important;
-    padding: 8px 14px !important;
+    padding: 10px 16px !important;
     box-shadow: none !important;
 }
 
-/* Textarea / Input bar */
+/* Input Fields & Textareas */
 .gradio-container textarea, 
 .gradio-container input,
 .gradio-container select {
     background-color: #F3EC8E !important;
     color: #000000 !important;
     border: 2px solid #6C1B61 !important;
-    border-radius: 20px !important;
-    padding: 8px 12px !important;
+    border-radius: 12px !important;
 }
 
-/* Remove dark backgrounds from inner blocks */
-.gradio-container .block {
+/* Clean background for all blocks and components */
+.gradio-container .block, 
+.gradio-container .panel {
     background: transparent !important;
     border: none !important;
+    box-shadow: none !important;
+}
+
+/* Hotline Tab Styling */
+.gradio-container label span {
+    color: #6C1B61 !important;
+    font-weight: 600 !important;
 }
 """
 
