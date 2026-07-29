@@ -82,7 +82,7 @@ def show_info(topic):
         
     }
     return responses.get(topic)
-with gr.Blocks as chatbot:
+with gr.Blocks() as chatbot:
     with gr.TabItem("Call a Hotline"): 
         gr.Markdown(title_hotline)
         #gr.Markdown(hotline_text)
