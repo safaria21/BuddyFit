@@ -1,16 +1,14 @@
 import gradio as gr
 from huggingface_hub import InferenceClient
-from sentence_transformers import SentenceTransformer # necessary library for converting text into vectors
-import torch # pytorch allows for working with tensors
+from sentence_transformers import SentenceTransformer
+import torch
 
-# Initialize Hugging Face Inference Client
+# 1. Initialize Hugging Face Inference Client
 client = InferenceClient("Qwen/Qwen2.5-7B-Instruct")
 
-# Open the .txt file in read mode with UTF-8 encoding
+# 2. Read Knowledge Base
 with open("knowledge.txt", "r", encoding="utf-8") as file:
     database_text = file.read()
-
-print(database_text)
 
 def preprocess_text(text):
     cleaned_text = text.strip()
@@ -22,11 +20,11 @@ def preprocess_text(text):
         if stripped_chunk:  # Only add non-empty chunks
             cleaned_chunks.append(stripped_chunk)
             
-    return cleaned_chunks # Moved outside the loop
+    return cleaned_chunks
 
 cleaned_chunks = preprocess_text(database_text)
 
-# Load the pre-trained embedding model
+# 3. Embedding Pipeline Setup
 model = SentenceTransformer('all-MiniLM-L6-v2')
 
 def create_embeddings(text_chunks):
@@ -42,7 +40,6 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
     
     similarities = torch.matmul(chunk_embeddings_normalized, query_embedding_normalized)
     
-    # Select top 3 or total available chunks (whichever is smaller)
     k = min(3, len(text_chunks))
     top_indices = torch.topk(similarities, k=k).indices
     
@@ -53,46 +50,61 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
         
     return top_chunks
 
+# 4. Response Generator
 def respond(message, history):
     rag_info_list = get_top_chunks(message, chunk_embeddings, cleaned_chunks)
-    # Join list of chunks into a single string context block
     rag_info = "\n".join(rag_info_list)
     
-    system_message = f"You are a friendly chatbot who uses the following context to answer questions about mental health:\n{rag_info}"
+    system_message = (
+        "You are a friendly chatbot who uses the following context to answer questions "
+        f"about mental health:\n{rag_info}"
+    )
+    
     messages = [{"role": "system", "content": system_message}]
     
+    # Process history into OpenAI message format if necessary
     if history:
-        messages.extend(history)
-        
+        for turn in history:
+            if isinstance(turn, dict):
+                messages.append(turn)
+            elif isinstance(turn, (list, tuple)):
+                messages.append({"role": "user", "content": turn[0]})
+                messages.append({"role": "assistant", "content": turn[1]})
+                
     messages.append({"role": "user", "content": message})
     
     response = client.chat_completion(
         messages,
-        max_tokens=32669
+        max_tokens=512
     )
 
-    
     return response.choices[0].message.content.strip()
 
+# 5. Hotline Information Lookup
 def show_info(topic):
     responses = {
-        "Mental Health Hotline": 988,
+        "Mental Health Hotline": "988",
         "U.S Center of Sports and Mental Health Website": "https://mentalhealthandsport.org/",
-        "Student Helpline": 9318325049,
-        
+        "Student Helpline": "9318325049"
     }
-    return responses.get(topic)
-with gr.Blocks() as chatbot:
-    with gr.TabItem("Call a Hotline"): 
-        gr.Markdown(title_hotline)
-        #gr.Markdown(hotline_text)
-        dropdown = gr.Dropdown(choices=["Mental Health Hotline", "U.S Center of Sports and Mental Health Website", "Student Helpline"],
-                           label="Choose Your Hotline"
-                                  )
+    return str(responses.get(topic, ""))
 
+# 6. Gradio Interface
+with gr.Blocks() as app:
+    with gr.Tab("Mental Health Assistant"):
+        gr.ChatInterface(fn=respond, type="messages")
+        
+    with gr.Tab("Call a Hotline"): 
+        gr.Markdown("## Helpline & Resource Directory")
+        dropdown = gr.Dropdown(
+            choices=[
+                "Mental Health Hotline", 
+                "U.S Center of Sports and Mental Health Website", 
+                "Student Helpline"
+            ],
+            label="Choose Your Hotline"
+        )
         output = gr.Textbox(label="Hotline Info", interactive=False)
-    dropdown.change(fn = show_info, inputs = dropdown, outputs = output)
-    
+        dropdown.change(fn=show_info, inputs=dropdown, outputs=output)
 
-chatbot = gr.ChatInterface(respond)
-chatbot.launch()
+app.launch()
