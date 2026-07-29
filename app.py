@@ -80,7 +80,7 @@ def respond(message, history):
 
     return response.choices[0].message.content.strip()
 
-# 5. Hotline Information Lookup
+
 def show_info(topic):
     responses = {
         "Mental Health Hotline": "988",
@@ -89,10 +89,9 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# 6. Gradio Interface
 with gr.Blocks() as app:
     with gr.Tab("Mental Health Assistant"):
-        gr.ChatInterface(fn=respond, type="messages")
+        gr.ChatInterface(fn=respond)
         
     with gr.Tab("Call a Hotline"): 
         gr.Markdown("## Helpline & Resource Directory")
