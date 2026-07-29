@@ -77,7 +77,7 @@ def respond(message, history):
 def show_info(topic):
     responses = {
         "Mental Health Hotline": 988,
-        "U.S Center of Sports and Mental Health Website": https://mentalhealthandsport.org/,
+        "U.S Center of Sports and Mental Health Website": "https://mentalhealthandsport.org/",
         "Student Helpline": 9318325049,
         
     }
@@ -91,6 +91,7 @@ with gr.TabItem("Call a Hotline"):
                                   )
 
         output = gr.Textbox(label="Hotline Info", interactive=False)
+dropdown.change(fn = show_info, inputs = dropdown, outputs = output)
     
 
 chatbot = gr.ChatInterface(respond)
