@@ -112,7 +112,7 @@ def respond(message, history):
     system_message = (
         "You are a friendly chatbot who uses the following context to answer questions "
         "about mental health and exercises. If the retrieved context contains a video URL, "
-        f"always include the exact video URL in your answer:\n\n{rag_info}"
+        f"include the exact video URL in your answer as plain text:\n\n{rag_info}"
     )
     
     messages = [{"role": "system", "content": system_message}]
@@ -134,6 +134,10 @@ def respond(message, history):
     
     bot_text = response.choices[0].message.content.strip()
     
+    # FIX: Remove any trailing unclosed brackets or stray bracket syntax added by the LLM
+    bot_text = re.sub(r':\s*\[\s*$', ':', bot_text)
+    bot_text = bot_text.replace(":[", ": ")
+    
     # Convert YouTube links into playable embedded HTML previews
     return format_video_previews(bot_text)
 
@@ -151,8 +155,12 @@ def show_info(topic):
 
 with gr.Blocks() as app:
     with gr.Tab("Mental Health Assistant"):
-        # Set type="messages" to support clean HTML/iframe rendering in Gradio
-        gr.ChatInterface(fn=respond)
+        # FIX: Explicitly create a custom Chatbot component with sanitize_html=False so the iframe player renders properly
+        custom_chatbot = gr.Chatbot(sanitize_html=False)
+        gr.ChatInterface(
+            fn=respond,
+            chatbot=custom_chatbot
+        )
         
     with gr.Tab("Call a Hotline"): 
         gr.Markdown("## Helpline & Resource Directory")
