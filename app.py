@@ -3,6 +3,54 @@ from huggingface_hub import InferenceClient
 from sentence_transformers import SentenceTransformer
 import torch
 
+
+# do not mess with stuff from lines 9-43 ish. thank you!
+
+import kaggle
+import os
+import json
+
+# Only run this if we haven't already built the knowledge base from Kaggle
+if not os.path.exists('.kaggle_data_added'):
+    kaggle.api.dataset_download_files(
+        'elvis23/mental-health-conversational-data',
+        path='data',
+        unzip=True
+    )
+
+    with open('data/intents.json', encoding='utf-8') as f:
+        data = json.load(f)
+
+    with open('knowledge.txt', 'a', encoding='utf-8') as out:  # 'a' = append, not overwrite
+        out.write("\n\n--- Mental Health Conversational Data (Kaggle) ---\n\n")
+        for intent in data['intents']:
+            tag = intent.get('tag', '')
+            patterns = intent.get('patterns', [])
+            responses = intent.get('responses', [])
+            out.write(f"Topic: {tag}\n")
+            if patterns and patterns != ['']:
+                out.write(f"Example questions: {'; '.join(patterns)}\n")
+            if responses:
+                out.write(f"Response: {' '.join(responses)}\n")
+            out.write("\n")
+
+    # Create a marker file so this doesn't run again on every restart
+    with open('.kaggle_data_added', 'w') as f:
+        f.write('done')
+
+    print("Kaggle dataset appended to knowledge.txt")
+
+# working in progress lines 9-43 ish. thank you!
+
+
+
+
+
+
+
+
+
+
 # 1. Initialize Hugging Face Inference Client
 client = InferenceClient("Qwen/Qwen2.5-7B-Instruct")
 
