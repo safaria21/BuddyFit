@@ -50,7 +50,7 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
         
     return top_chunks
 
-# 4. Response Generator
+
 def respond(message, history):
     rag_info_list = get_top_chunks(message, chunk_embeddings, cleaned_chunks)
     rag_info = "\n".join(rag_info_list)
@@ -62,7 +62,7 @@ def respond(message, history):
     
     messages = [{"role": "system", "content": system_message}]
     
-    # Process history into OpenAI message format if necessary
+    
     if history:
         for turn in history:
             if isinstance(turn, dict):
@@ -85,7 +85,11 @@ def show_info(topic):
     responses = {
         "Mental Health Hotline": "988",
         "U.S Center of Sports and Mental Health Website": "https://mentalhealthandsport.org/",
-        "Student Helpline": "9318325049"
+        "Student Helpline": "9318325049",
+        "World Health Organization": "https://www.who.int/",
+        "International Association for Suicide Prevention": "https://wfmh.global/",
+        "World Federation for Mental Health": "https://wfmh.global/",
+        "United for Global Health": "https://unitedgmh.org/"
     }
     return str(responses.get(topic, ""))
 
@@ -99,7 +103,11 @@ with gr.Blocks() as app:
             choices=[
                 "Mental Health Hotline", 
                 "U.S Center of Sports and Mental Health Website", 
-                "Student Helpline"
+                "Student Helpline",
+                "World Health Organization",
+                "International Association for Suicide Prevention",
+                "World Federation for Mental Health",
+                "United for Global Health"
             ],
             label="Choose Your Hotline"
         )
