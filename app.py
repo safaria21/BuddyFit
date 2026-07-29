@@ -74,13 +74,15 @@ def respond(message, history):
     
     return response.choices[0].message.content.strip()
 
-    def show_info(topic):
+def show_info(topic):
     responses = {
         "Mental Health Hotline": 988,
         "U.S Center of Sports and Mental Health Website": https://mentalhealthandsport.org/,
         "Student Helpline": 9318325049,
         
     }
+    return responses.get(topic)
+
 with gr.TabItem("Call a Hotline"): 
     gr.Markdown(title_hotline)
     #gr.Markdown(hotline_text)
