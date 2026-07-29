@@ -153,30 +153,48 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# Clean CSS with full desktop width, standard system fonts, and polished Hotline UI
+# Clean Pastel Theme (No Black Outlines, White Content Box Container)
 custom_css = """
-/* Background Gradient */
+/* Full Page Soft Pastel Gradient Background */
 body, .gradio-container, gradio-app {
-    background: linear-gradient(180deg, #A7DCFF 0%, #C6ACF3 100%) !important;
-}
-
-/* App Title */
-.buddyfit-header {
-    text-align: center;
-    color: #6C1B61;
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-top: 10px;
-    margin-bottom: 15px;
-}
-
-/* Chatbot container transparent */
-.gradio-container .chatbot, .gradio-container [data-testid="chatbot"] {
-    background: transparent !important;
+    background: linear-gradient(180deg, #FDE2E4 0%, #E2ECE9 50%, #DFE7FD 100%) !important;
     border: none !important;
 }
 
-/* Clear double-border wrapper styles */
+/* Header Title */
+.buddyfit-header {
+    text-align: center;
+    color: #8E7DBE;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* Main Content Box Card (Visible White Box) */
+.gradio-container .tabs {
+    background: #FFFFFF !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    box-shadow: 0px 8px 24px rgba(142, 125, 190, 0.12) !important;
+    border: none !important;
+}
+
+/* Completely strip all default borders and outlines across components */
+* {
+    border-color: transparent !important;
+    outline: none !important;
+}
+
+/* Chatbot Area Styling */
+.gradio-container .chatbot, .gradio-container [data-testid="chatbot"] {
+    background: #FAFAFC !important;
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove message box wrappers */
 .gradio-container [data-testid="bot"], 
 .gradio-container [data-testid="user"],
 .gradio-container .message-row,
@@ -184,32 +202,43 @@ body, .gradio-container, gradio-app {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    padding: 0px !important;
+    padding: 2px !important;
 }
 
-/* Single clean border on speech bubbles */
+/* Pastel Speech Bubbles (No Outlines) */
 .gradio-container [data-testid="bot"] .message,
-.gradio-container [data-testid="user"] .message,
-.gradio-container .message {
-    background-color: #F3EC8E !important;
-    color: #000000 !important;
-    border-radius: 12px !important;
-    border: 2px solid #6C1B61 !important;
-    padding: 10px 16px !important;
+.gradio-container .message.bot {
+    background-color: #FFF3B0 !important; /* Soft Pastel Yellow */
+    color: #4A4A4A !important;
+    border-radius: 16px !important;
+    border: none !important;
+    padding: 12px 18px !important;
     box-shadow: none !important;
 }
 
-/* Input Fields & Textareas */
+.gradio-container [data-testid="user"] .message,
+.gradio-container .message.user {
+    background-color: #E2ECE9 !important; /* Soft Pastel Mint */
+    color: #4A4A4A !important;
+    border-radius: 16px !important;
+    border: none !important;
+    padding: 12px 18px !important;
+    box-shadow: none !important;
+}
+
+/* Soft Pastel Input Box */
 .gradio-container textarea, 
 .gradio-container input,
 .gradio-container select {
-    background-color: #F3EC8E !important;
-    color: #000000 !important;
-    border: 2px solid #6C1B61 !important;
-    border-radius: 12px !important;
+    background-color: #F8F9FA !important;
+    color: #4A4A4A !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 10px 14px !important;
+    box-shadow: inset 0px 1px 4px rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Clean background for all blocks and components */
+/* Remove default dark or bordered block backgrounds */
 .gradio-container .block, 
 .gradio-container .panel {
     background: transparent !important;
@@ -217,9 +246,9 @@ body, .gradio-container, gradio-app {
     box-shadow: none !important;
 }
 
-/* Hotline Tab Styling */
+/* Hotline Tab Label Colors */
 .gradio-container label span {
-    color: #6C1B61 !important;
+    color: #7A6B9B !important;
     font-weight: 600 !important;
 }
 """
