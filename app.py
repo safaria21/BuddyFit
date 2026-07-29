@@ -82,16 +82,16 @@ def show_info(topic):
         
     }
     return responses.get(topic)
-
-with gr.TabItem("Call a Hotline"): 
-    gr.Markdown(title_hotline)
-    #gr.Markdown(hotline_text)
-    dropdown = gr.Dropdown(choices=["Mental Health Hotline", "U.S Center of Sports and Mental Health Website", "Student Helpline"],
+with gr.Blocks as chatbot:
+    with gr.TabItem("Call a Hotline"): 
+        gr.Markdown(title_hotline)
+        #gr.Markdown(hotline_text)
+        dropdown = gr.Dropdown(choices=["Mental Health Hotline", "U.S Center of Sports and Mental Health Website", "Student Helpline"],
                            label="Choose Your Hotline"
                                   )
 
         output = gr.Textbox(label="Hotline Info", interactive=False)
-dropdown.change(fn = show_info, inputs = dropdown, outputs = output)
+    dropdown.change(fn = show_info, inputs = dropdown, outputs = output)
     
 
 chatbot = gr.ChatInterface(respond)
