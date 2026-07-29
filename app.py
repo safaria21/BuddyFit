@@ -152,7 +152,7 @@ def show_info(topic):
 with gr.Blocks() as app:
     with gr.Tab("Mental Health Assistant"):
         # Set type="messages" to support clean HTML/iframe rendering in Gradio
-        gr.ChatInterface(fn=respond, type="messages")
+        gr.ChatInterface(fn=respond)
         
     with gr.Tab("Call a Hotline"): 
         gr.Markdown("## Helpline & Resource Directory")
