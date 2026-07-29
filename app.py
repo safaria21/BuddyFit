@@ -153,7 +153,7 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# Clean Pastel Theme (Gray Container -> Pastel Yellow, Inputs -> White/Untouched)
+# Clean Pastel Theme with Scoped Yellow for Hotline Tab Only
 custom_css = """
 /* Full Page Soft Pastel Gradient Background */
 body, .gradio-container, gradio-app {
@@ -169,6 +169,7 @@ body, .gradio-container, gradio-app {
     font-weight: 700;
     margin-top: 15px;
     margin-bottom: 15px;
+    background: transparent !important;
 }
 
 /* Main Content Box Card (Visible White Box) */
@@ -184,6 +185,14 @@ body, .gradio-container, gradio-app {
 * {
     border-color: transparent !important;
     outline: none !important;
+}
+
+/* General Block Reset (Transparent everywhere else) */
+.gradio-container .block, 
+.gradio-container .panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 /* Chatbot Area Styling */
@@ -235,29 +244,27 @@ body, .gradio-container, gradio-app {
     padding: 10px 14px !important;
 }
 
-/* Outer Container Block (Gray box background replaced with Pastel Yellow) */
-.gradio-container .block, 
-.gradio-container .panel,
-.gradio-container [data-testid="block-container"] {
-    background-color: #FFF3B0 !important; /* Pastel Yellow Background */
+/* TARGET ONLY THE HOTLINE TAB BLOCKS FOR PASTEL YELLOW */
+#hotline-tab .block, 
+#hotline-tab .panel,
+#hotline-tab [data-testid="block-container"] {
+    background-color: #FFF3B0 !important; /* Pastel Yellow for Hotline Blocks */
     border-radius: 16px !important;
     border: none !important;
-    box-shadow: none !important;
     padding: 12px !important;
 }
 
-/* Dropdown/Textbox inner white boxes & input fields (Left Untouched / Clean White) */
-.gradio-container .dropdown-container,
-.gradio-container [data-testid="dropdown"],
-.gradio-container .secondary-wrap,
-.gradio-container select,
-.gradio-container input,
-.gradio-container [data-testid="textbox"] textarea {
+/* Inner dropdown and text fields inside Hotline Tab stay white */
+#hotline-tab .dropdown-container,
+#hotline-tab [data-testid="dropdown"],
+#hotline-tab .secondary-wrap,
+#hotline-tab select,
+#hotline-tab input,
+#hotline-tab [data-testid="textbox"] textarea {
     background-color: #FFFFFF !important;
     color: #4A4A4A !important;
     border: none !important;
     border-radius: 12px !important;
-    font-weight: normal !important;
 }
 
 /* Hotline Tab Label Colors */
@@ -278,7 +285,7 @@ with gr.Blocks(css=custom_css) as app:
             chatbot=custom_chatbot
         )
         
-    with gr.Tab("Call a Hotline"): 
+    with gr.Tab("Call a Hotline", elem_id="hotline-tab"): 
         gr.Markdown("## Helpline & Resource Directory")
         dropdown = gr.Dropdown(
             choices=[
