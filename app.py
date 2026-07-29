@@ -153,7 +153,7 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# Clean Pastel Theme with Yellow Hotline Fields
+# Clean Pastel Theme (Gray Container -> Pastel Yellow, Inputs -> White/Untouched)
 custom_css = """
 /* Full Page Soft Pastel Gradient Background */
 body, .gradio-container, gradio-app {
@@ -180,7 +180,7 @@ body, .gradio-container, gradio-app {
     border: none !important;
 }
 
-/* Completely strip all default borders and outlines across components */
+/* Strip default borders and outlines across components */
 * {
     border-color: transparent !important;
     outline: none !important;
@@ -205,7 +205,7 @@ body, .gradio-container, gradio-app {
     padding: 2px !important;
 }
 
-/* Pastel Speech Bubbles (No Outlines) */
+/* Pastel Speech Bubbles */
 .gradio-container [data-testid="bot"] .message,
 .gradio-container .message.bot {
     background-color: #FFF3B0 !important; /* Soft Pastel Yellow */
@@ -235,26 +235,29 @@ body, .gradio-container, gradio-app {
     padding: 10px 14px !important;
 }
 
-/* Hotline Tab: Pastel Yellow Fields */
+/* Outer Container Block (Gray box background replaced with Pastel Yellow) */
+.gradio-container .block, 
+.gradio-container .panel,
+.gradio-container [data-testid="block-container"] {
+    background-color: #FFF3B0 !important; /* Pastel Yellow Background */
+    border-radius: 16px !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 12px !important;
+}
+
+/* Dropdown/Textbox inner white boxes & input fields (Left Untouched / Clean White) */
 .gradio-container .dropdown-container,
 .gradio-container [data-testid="dropdown"],
 .gradio-container .secondary-wrap,
 .gradio-container select,
 .gradio-container input,
 .gradio-container [data-testid="textbox"] textarea {
-    background-color: #FFF3B0 !important; /* Soft Pastel Yellow */
+    background-color: #FFFFFF !important;
     color: #4A4A4A !important;
     border: none !important;
-    border-radius: 14px !important;
-    font-weight: 500 !important;
-}
-
-/* Remove default dark or bordered block backgrounds */
-.gradio-container .block, 
-.gradio-container .panel {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    border-radius: 12px !important;
+    font-weight: normal !important;
 }
 
 /* Hotline Tab Label Colors */
