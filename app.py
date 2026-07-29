@@ -2,10 +2,9 @@ import gradio as gr
 from huggingface_hub import InferenceClient
 from sentence_transformers import SentenceTransformer
 import torch
-
+import re
 
 # do not mess with stuff from lines 9-43 ish. thank you!
-
 import kaggle
 import os
 import json
@@ -17,10 +16,8 @@ if not os.path.exists('.kaggle_data_added'):
         path='data',
         unzip=True
     )
-
     with open('data/intents.json', encoding='utf-8') as f:
         data = json.load(f)
-
     with open('knowledge.txt', 'a', encoding='utf-8') as out:  # 'a' = append, not overwrite
         out.write("\n\n--- Mental Health Conversational Data (Kaggle) ---\n\n")
         for intent in data['intents']:
@@ -33,23 +30,11 @@ if not os.path.exists('.kaggle_data_added'):
             if responses:
                 out.write(f"Response: {' '.join(responses)}\n")
             out.write("\n")
-
     # Create a marker file so this doesn't run again on every restart
     with open('.kaggle_data_added', 'w') as f:
         f.write('done')
-
     print("Kaggle dataset appended to knowledge.txt")
-
 # working in progress lines 9-43 ish. thank you!
-
-
-
-
-
-
-
-
-
 
 # 1. Initialize Hugging Face Inference Client
 client = InferenceClient("Qwen/Qwen2.5-7B-Instruct")
@@ -59,15 +44,9 @@ with open("knowledge.txt", "r", encoding="utf-8") as file:
     database_text = file.read()
 
 def preprocess_text(text):
-    cleaned_text = text.strip()
-    chunks = cleaned_text.split("\n")
-    cleaned_chunks = []
-    
-    for chunk in chunks:
-        stripped_chunk = chunk.strip()
-        if stripped_chunk:  # Only add non-empty chunks
-            cleaned_chunks.append(stripped_chunk)
-            
+    # UPDATED: Split by double newlines so entire entries (with video links) stay together as chunks
+    chunks = text.strip().split("\n\n")
+    cleaned_chunks = [chunk.strip() for chunk in chunks if chunk.strip()]
     return cleaned_chunks
 
 cleaned_chunks = preprocess_text(database_text)
@@ -98,18 +77,29 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
         
     return top_chunks
 
+# ADDED: Video Parser Function to turn links into HTML players
+def format_video_previews(text):
+    # 1. Direct MP4 files or hosted video files
+    mp4_pattern = r'(https?://\S+\.(?:mp4|webm|ogg))'
+    text = re.sub(mp4_pattern, r'<br><video controls src="\1" style="max-width:100%; border-radius: 8px; margin-top: 8px;"></video><br>', text)
+    
+    # 2. Standard YouTube URLs (watch?v= or show shorts/embed)
+    youtube_pattern = r'(?:https?://)?(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]+)'
+    text = re.sub(youtube_pattern, r'<br><iframe width="100%" height="250" src="https://www.youtube.com/embed/\1" frameborder="0" allowfullscreen style="border-radius: 8px; margin-top: 8px;"></iframe><br>', text)
+    
+    return text
 
 def respond(message, history):
     rag_info_list = get_top_chunks(message, chunk_embeddings, cleaned_chunks)
-    rag_info = "\n".join(rag_info_list)
+    rag_info = "\n\n".join(rag_info_list)
     
     system_message = (
         "You are a friendly chatbot who uses the following context to answer questions "
-        f"about mental health:\n{rag_info}"
+        "about mental health. If the context contains video URLs, include the exact video URLs "
+        f"in your answer:\n\n{rag_info}"
     )
     
     messages = [{"role": "system", "content": system_message}]
-    
     
     if history:
         for turn in history:
@@ -125,9 +115,11 @@ def respond(message, history):
         messages,
         max_tokens=512
     )
-
-    return response.choices[0].message.content.strip()
-
+    
+    bot_text = response.choices[0].message.content.strip()
+    
+    # UPDATED: Convert any video URLs in the chatbot output to playable video previews
+    return format_video_previews(bot_text)
 
 def show_info(topic):
     responses = {
