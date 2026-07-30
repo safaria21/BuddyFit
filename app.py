@@ -20,13 +20,19 @@ if not os.path.exists('.exercise_data_added'):
         unzip=True
     )
 
-    print("Files:", os.listdir('data2'))
+    df = pd.read_csv('data2/Top 50 Excerice for your body.csv')
+    print("Columns:", df.columns.tolist())  # just for your own reference in the logs
 
-    # Replace 'yourfile.csv' with whatever actually shows up in the print above
-    df = pd.read_csv('data2/yourfile.csv')
-    print("Columns:", df.columns.tolist())
-    print(df.head())
+    with open('knowledge.txt', 'a', encoding='utf-8') as out:
+        out.write("\n\n--- Best 50 Exercises for Your Body (Kaggle) ---\n\n")
+        for _, row in df.iterrows():
+            line = "; ".join(f"{col}: {row[col]}" for col in df.columns)
+            out.write(line + "\n")
 
+    with open('.exercise_data_added', 'w') as f:
+        f.write('done')
+
+    print("Exercise dataset appended to knowledge.txt")
 
 
 
