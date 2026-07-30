@@ -196,7 +196,7 @@ body, .gradio-container, gradio-app {
     text-align: center;
     color: #660e78;
     font-family: 'Baloo Thambi', cursive, sans-serif;
-    font-size: 2.4rem;
+    font-size: 2.5rem;
     font-weight: 700;
     margin-top: 15px;
     margin-bottom: 15px;
