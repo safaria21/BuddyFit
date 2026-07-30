@@ -58,7 +58,7 @@ if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasn'
 # ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ ending of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
 
 # 1. Initialize Hugging Face Inference Client
-client = InferenceClient("Qwen/Qwen2.5-7B-Instruct")
+client = InferenceClient("Qwen/Qwen2.5-7B-Instruct", bill_to="kode-with-klossy")
 
 # 2. Read Knowledge Base
 with open("knowledge.txt", "r", encoding="utf-8") as file:
@@ -363,8 +363,8 @@ with gr.Blocks(css=custom_css) as app:
         custom_chatbot = gr.Chatbot(sanitize_html=False, elem_id="main-chatbot", layout="bubble")
         gr.ChatInterface(
             fn=respond,
-            chatbot=custom_chatbot,
-            examples=starter_examples
+            chatbot=custom_chatbot
+           #examples=starter_examples
         )
             
     with gr.Tab("Call a Hotline", elem_id="hotline-tab"): 
