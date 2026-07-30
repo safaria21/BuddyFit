@@ -246,8 +246,9 @@ body, .gradio-container, gradio-app {
 #main-chatbot .wrap,
 #main-chatbot .bubble-wrap,
 #main-chatbot .message-wrap {
-    background-color: #FDFD96 !important;
+    background-color: #A44397 !important;
 }
+
 
 /* Remove message box wrappers */
 .gradio-container [data-testid="bot"], 
