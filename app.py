@@ -238,7 +238,7 @@ body, .gradio-container, gradio-app {
 }
 
 #main-chatbot {
-    background-color: #FDFD96 !important;
+    background-color: #A44397 !important;
     border-radius: 12px !important;
     border: none !important;
 }
