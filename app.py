@@ -343,8 +343,8 @@ with gr.Blocks(css=custom_css) as app:
     
     # Markdown "About Me" box right below the title with white background & pastel mint text
     gr.Markdown(
-        "Welcome to **BuddyFit**! I am your supportive personal wellness companion. "
-        "Feel free to ask me questions about mental health, coping strategies, or physical exercises.",
+        "Welcome to **BuddyFit**! I am your supportive mental health chatbot! "
+        "Feel free to ask me questions about mental health, coping strategies, or any physical exercises that you might want to do.",
         elem_classes="about-me-box"
     )
     
