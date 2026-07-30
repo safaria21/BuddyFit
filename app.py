@@ -237,12 +237,16 @@ body, .gradio-container, gradio-app {
     box-shadow: none !important;
 }
 
-/* Chatbot Area Styling */
-.gradio-container .chatbot, .gradio-container [data-testid="chatbot"] {
-    background: #FDFD96 !important;
+#main-chatbot {
+    background-color: #FDFD96 !important;
     border-radius: 12px !important;
     border: none !important;
-    box-shadow: none !important;
+}
+/* Some Gradio versions put another white container inside */
+#main-chatbot .wrap,
+#main-chatbot .bubble-wrap,
+#main-chatbot .message-wrap {
+    background-color: #FDFD96 !important;
 }
 
 /* Remove message box wrappers */
@@ -356,7 +360,7 @@ with gr.Blocks(css=custom_css) as app:
     )
         
     with gr.Tab("Mental Health Assistant"):
-        custom_chatbot = gr.Chatbot(sanitize_html=False)
+        custom_chatbot = gr.Chatbot(sanitize_html=False, elem_id="main-chatbot", layout="bubble")
         gr.ChatInterface(
             fn=respond,
             chatbot=custom_chatbot,
