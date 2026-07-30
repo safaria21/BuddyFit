@@ -204,7 +204,7 @@ body, .gradio-container, gradio-app {
 
 /* Main Content Box Card (Visible White Box) */
 .gradio-container .tabs {
-    background: #FFFFFF !important;
+    background: ##35063e !important;
     border-radius: 18px !important;
     padding: 20px !important;
     box-shadow: 0px 8px 24px rgba(142, 125, 190, 0.12) !important;
