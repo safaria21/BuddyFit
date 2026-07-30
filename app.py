@@ -195,7 +195,7 @@ body, .gradio-container, gradio-app {
 .buddyfit-header {
     text-align: center;
     color: #35063e;
-    font-type: Baloo Thambi;
+    font-family: 'Baloo Thambi', cursive, sans-serif;
     font-size: 2.4rem;
     font-weight: 700;
     margin-top: 15px;
