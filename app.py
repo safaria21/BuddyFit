@@ -239,7 +239,7 @@ body, .gradio-container, gradio-app {
 
 /* Chatbot Area Styling */
 .gradio-container .chatbot, .gradio-container [data-testid="chatbot"] {
-    background: ##FDFD96 !important;
+    background: #FDFD96 !important;
     border-radius: 12px !important;
     border: none !important;
     box-shadow: none !important;
