@@ -5,38 +5,31 @@ import torch
 import re
 
 # ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ beginning of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
-
 import kaggle
 import os
 import json
 import pandas as pd
 
 # ~-~-~-~-~-~-~ this is for the exercises dataset code ~-~-~-~-~-~-~
-
 if not os.path.exists('.exercise_data_added'):
     kaggle.api.dataset_download_files(
         'prajwaldongre/best-50-exercise-for-your-body',
         path='data2',
         unzip=True
     )
-
     df = pd.read_csv('data2/Top 50 Excerice for your body.csv')
     print("Columns:", df.columns.tolist())  # just for your own reference in the logs
-
     with open('knowledge.txt', 'a', encoding='utf-8') as out:
         out.write("\n\n--- Best 50 Exercises for Your Body (Kaggle) ---\n\n")
         for _, row in df.iterrows():
             line = "; ".join(f"{col}: {row[col]}" for col in df.columns)
             out.write(line + "\n")
-
     with open('.exercise_data_added', 'w') as f:
         f.write('done')
-
     print("Exercise dataset appended to knowledge.txt")
 
 # ~-~-~-~-~-~-~ this is for the mental health dataset code ~-~-~-~-~-~-~
-
-if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasnt been already built from Kaggle
+if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasn't been already built from Kaggle
     kaggle.api.dataset_download_files(
         'elvis23/mental-health-conversational-data',
         path='data',
@@ -44,7 +37,7 @@ if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasnt
     )
     with open('data/intents.json', encoding='utf-8') as f:
         data = json.load(f)
-        
+            
     with open('knowledge.txt', 'a', encoding='utf-8') as out:  # 'a' = append, not overwrite
         out.write("\n\n--- Mental Health Conversational Data (Kaggle) ---\n\n")
         for intent in data['intents']:
@@ -57,13 +50,11 @@ if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasnt
             if responses:
                 out.write(f"Response: {' '.join(responses)}\n")
             out.write("\n")
-            
+                
     # Create a marker file so this doesn't run again on every restart
     with open('.kaggle_data_added', 'w') as f:
         f.write('done')
-        
     print("Kaggle dataset appended to knowledge.txt")
-    
 # ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ ending of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
 
 # 1. Initialize Hugging Face Inference Client
@@ -107,9 +98,8 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
         
     return top_chunks
 
-# UPDATED: Video Parser Function to handle ?si= query parameters and render playable previews
+# Video Parser Function to handle YouTube links and render playable previews
 def format_video_previews(text):
-    # Regex designed to match YouTube IDs (11 chars) with or without ?si= or extra parameters
     youtube_pattern = r'(?:https?://)?(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]{11})(?:\?\S+)?'
     
     def yt_replacement(match):
@@ -122,10 +112,8 @@ def format_video_previews(text):
             f'[▶ Watch video on YouTube](https://www.youtube.com/watch?v={video_id})\n\n'
         )
 
-    # Convert YouTube URLs to embedded players + backup link
     text = re.sub(youtube_pattern, yt_replacement, text)
     
-    # Direct MP4 / WebM / Ogg video links
     mp4_pattern = r'(https?://\S+\.(?:mp4|webm|ogg))'
     text = re.sub(
         mp4_pattern, 
@@ -164,11 +152,9 @@ def respond(message, history):
     
     bot_text = response.choices[0].message.content.strip()
     
-    # FIX: Remove any trailing unclosed brackets or stray bracket syntax added by the LLM
     bot_text = re.sub(r':\s*\[\s*$', ':', bot_text)
     bot_text = bot_text.replace(":[", ": ")
     
-    # Convert YouTube links into playable embedded HTML previews
     return format_video_previews(bot_text)
 
 def show_info(topic):
@@ -183,8 +169,10 @@ def show_info(topic):
     }
     return str(responses.get(topic, ""))
 
-# Clean Pastel Theme with Scoped Yellow for Hotline Tab Only
+# Clean Pastel Theme with Scoped Yellow for Hotline Tab Only & Custom Markdown/Header Styling
 custom_css = """
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&display=swap');
+
 /* Full Page Soft Pastel Gradient Background */
 body, .gradio-container, gradio-app {
     background: linear-gradient(180deg, #FDE2E4 0%, #E2ECE9 50%, #DFE7FD 100%) !important;
@@ -194,18 +182,30 @@ body, .gradio-container, gradio-app {
 /* Header Title */
 .buddyfit-header {
     text-align: center;
-    color: #660e78;
-    @font-face {
-        font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-        font-family: "Baloo Thambi 2", cursive, sans serif;
-        font-style: normal;
-        font-weight: 700;
-        font-size: 2.5rem;
-        src: url('../fonts/baloo-thambi-2-v22-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
-    }
+    color: #35063e !important;
+    font-family: 'Baloo Thambi 2', cursive, sans-serif !important;
+    font-size: 2.8rem !important;
+    font-weight: 700 !important;
     margin-top: 15px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
     background: transparent !important;
+}
+
+/* White About Me / Markdown Box below header with Pastel Mint text */
+.about-me-box {
+    background-color: #FFFFFF !important;
+    color: #4A8270 !important; /* Pastel Mint Green Text */
+    border-radius: 16px !important;
+    padding: 16px 22px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0px 4px 15px rgba(142, 125, 190, 0.08) !important;
+    text-align: center;
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.about-me-box p, .about-me-box h2, .about-me-box h3, .about-me-box span {
+    color: #4A8270 !important;
 }
 
 /* Main Content Box Card (Visible White Box) */
@@ -224,8 +224,7 @@ body, .gradio-container, gradio-app {
 }
 
 /* General Block Reset (Transparent everywhere else) */
-.gradio-container .block, 
-.gradio-container .panel {
+.gradio-container .block, .gradio-container .panel {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -280,6 +279,27 @@ body, .gradio-container, gradio-app {
     padding: 10px 14px !important;
 }
 
+/* Starter Examples / Suggested Prompts Buttons Styling */
+.gradio-container .examples, .gradio-container [data-testid="examples"] {
+    margin-bottom: 15px !important;
+}
+
+.gradio-container .examples button, .gradio-container [data-testid="examples"] button {
+    background-color: #FFFFFF !important;
+    color: #4A4A4A !important;
+    border: 1px solid #EAEAEA !important;
+    border-radius: 14px !important;
+    padding: 12px 16px !important;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.gradio-container .examples button:hover, .gradio-container [data-testid="examples"] button:hover {
+    background-color: #F8F9FA !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
 /* TARGET ONLY THE HOTLINE TAB BLOCKS FOR PASTEL YELLOW */
 #hotline-tab .block, 
 #hotline-tab .panel,
@@ -310,15 +330,30 @@ body, .gradio-container, gradio-app {
 }
 """
 
+# Customizable Starter Prompts (Edit these text strings to change your starter cards)
+starter_examples = [
+    "How can I manage stress during busy weeks?",
+    "What are some simple breathing exercises for anxiety?",
+    "Can you recommend exercises to improve posture?",
+    "How does regular movement affect mental well-being?"
+]
+
 with gr.Blocks(css=custom_css) as app:
     gr.HTML("<h1 class='buddyfit-header'>BuddyFit</h1>")
     
+    # Markdown "About Me" box right below the title with white background & pastel mint text
+    gr.Markdown(
+        "Welcome to **BuddyFit**! I am your supportive personal wellness companion. "
+        "Feel free to ask me questions about mental health, coping strategies, or physical exercises.",
+        elem_classes="about-me-box"
+    )
+    
     with gr.Tab("Mental Health Assistant"):
-        # Explicitly create a custom Chatbot component with sanitize_html=False so the iframe player renders properly
         custom_chatbot = gr.Chatbot(sanitize_html=False)
         gr.ChatInterface(
             fn=respond,
-            chatbot=custom_chatbot
+            chatbot=custom_chatbot,
+            examples=starter_examples
         )
         
     with gr.Tab("Call a Hotline", elem_id="hotline-tab"): 
