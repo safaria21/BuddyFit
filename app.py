@@ -263,7 +263,7 @@ body, .gradio-container, gradio-app {
 /* Pastel Speech Bubbles */
 .gradio-container [data-testid="bot"] .message,
 .gradio-container .message.bot {
-    background-color: #FFF3B0 !important; /* Soft Pastel Yellow */
+    background-color: #FFFFFF !important; /* Soft Pastel Yellow */
     color: #4A4A4A !important;
     border-radius: 16px !important;
     border: none !important;
@@ -273,7 +273,7 @@ body, .gradio-container, gradio-app {
 
 .gradio-container [data-testid="user"] .message,
 .gradio-container .message.user {
-    background-color: #FFF3B0 !important; /* Soft Pastel Yellow */
+    background-color: #FFFFFF !important; /* Soft Pastel Yellow */
     color: #4A4A4A !important;
     border-radius: 16px !important;
     border: none !important;
@@ -315,7 +315,7 @@ body, .gradio-container, gradio-app {
 #hotline-tab .block, 
 #hotline-tab .panel,
 #hotline-tab [data-testid="block-container"] {
-    background-color: #FFF3B0 !important; /* Pastel Yellow for Hotline Blocks */
+    background-color: #FFFFFF !important; /* Pastel Yellow for Hotline Blocks */
     border-radius: 16px !important;
     border: none !important;
     padding: 12px !important;
