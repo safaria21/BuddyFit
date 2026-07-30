@@ -58,7 +58,7 @@ if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasn'
 # ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ ending of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
 
 # 1. Initialize Hugging Face Inference Client
-client = InferenceClient("Qwen/Qwen2.5-7B-Instruct", bill_to="kode-with-klossy")
+client = InferenceClient("meta-llama/Llama-3.1-8B-Instruct", bill_to="kode-with-klossy")
 
 # 2. Read Knowledge Base
 with open("knowledge.txt", "r", encoding="utf-8") as file:
