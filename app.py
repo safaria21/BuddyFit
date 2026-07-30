@@ -195,9 +195,14 @@ body, .gradio-container, gradio-app {
 .buddyfit-header {
     text-align: center;
     color: #660e78;
-    font-family: 'Baloo Thambi', cursive, sans-serif;
-    font-size: 2.5rem;
-    font-weight: 700;
+    @font-face {
+        font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+        font-family: 'Baloo Thambi 2';
+        font-style: normal;
+        font-weight: 700;
+        font-size: 2.5rem;
+        src: url('../fonts/baloo-thambi-2-v22-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+    }
     margin-top: 15px;
     margin-bottom: 15px;
     background: transparent !important;
