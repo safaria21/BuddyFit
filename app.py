@@ -4,10 +4,33 @@ from sentence_transformers import SentenceTransformer
 import torch
 import re
 
-# do not mess with stuff from lines 9-43 ish. thank you!
+# beginning of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
 import kaggle
 import os
 import json
+
+
+
+import pandas as pd
+
+if not os.path.exists('.exercise_data_added'):
+    kaggle.api.dataset_download_files(
+        'prajwaldongre/best-50-exercise-for-your-body',
+        path='data2',
+        unzip=True
+    )
+
+    print("Files:", os.listdir('data2'))
+
+    # Replace 'yourfile.csv' with whatever actually shows up in the print above
+    df = pd.read_csv('data2/yourfile.csv')
+    print("Columns:", df.columns.tolist())
+    print(df.head())
+
+
+
+
+
 
 # Only run this if we haven't already built the knowledge base from Kaggle
 if not os.path.exists('.kaggle_data_added'):
@@ -34,7 +57,8 @@ if not os.path.exists('.kaggle_data_added'):
     with open('.kaggle_data_added', 'w') as f:
         f.write('done')
     print("Kaggle dataset appended to knowledge.txt")
-# working in progress lines 9-43 ish. thank you!
+    
+# ending of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
 
 # 1. Initialize Hugging Face Inference Client
 client = InferenceClient("Qwen/Qwen2.5-7B-Instruct")
