@@ -4,14 +4,14 @@ from sentence_transformers import SentenceTransformer
 import torch
 import re
 
-# beginning of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
+# ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ beginning of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
+
 import kaggle
 import os
 import json
-
-
-
 import pandas as pd
+
+# ~-~-~-~-~-~-~ this is for the exercises dataset code ~-~-~-~-~-~-~
 
 if not os.path.exists('.exercise_data_added'):
     kaggle.api.dataset_download_files(
@@ -34,12 +34,9 @@ if not os.path.exists('.exercise_data_added'):
 
     print("Exercise dataset appended to knowledge.txt")
 
+# ~-~-~-~-~-~-~ this is for the mental health dataset code ~-~-~-~-~-~-~
 
-
-
-
-# Only run this if we haven't already built the knowledge base from Kaggle
-if not os.path.exists('.kaggle_data_added'):
+if not os.path.exists('.kaggle_data_added'): # Only runs if knowledge base hasnt been already built from Kaggle
     kaggle.api.dataset_download_files(
         'elvis23/mental-health-conversational-data',
         path='data',
@@ -47,6 +44,7 @@ if not os.path.exists('.kaggle_data_added'):
     )
     with open('data/intents.json', encoding='utf-8') as f:
         data = json.load(f)
+        
     with open('knowledge.txt', 'a', encoding='utf-8') as out:  # 'a' = append, not overwrite
         out.write("\n\n--- Mental Health Conversational Data (Kaggle) ---\n\n")
         for intent in data['intents']:
@@ -59,12 +57,14 @@ if not os.path.exists('.kaggle_data_added'):
             if responses:
                 out.write(f"Response: {' '.join(responses)}\n")
             out.write("\n")
+            
     # Create a marker file so this doesn't run again on every restart
     with open('.kaggle_data_added', 'w') as f:
         f.write('done')
+        
     print("Kaggle dataset appended to knowledge.txt")
     
-# ending of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
+# ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~ ending of kaggle stuff!! ~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~-~
 
 # 1. Initialize Hugging Face Inference Client
 client = InferenceClient("Qwen/Qwen2.5-7B-Instruct")
