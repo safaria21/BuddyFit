@@ -98,12 +98,17 @@ def get_top_chunks(query, chunk_embeddings, text_chunks):
         
     return top_chunks
 
-# Video Parser Function to handle YouTube links and render playable previews
+# Video Parser Function to handle YouTube links safely with parameters and special characters
 def format_video_previews(text):
-    youtube_pattern = r'(?:https?://)?(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]{11})(?:\?\S+)?'
+    youtube_pattern = r'https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([a-zA-Z0-9_-]{11})(?:\?\S*)?'
     
     def yt_replacement(match):
         video_id = match.group(1)
+        
+        # Guard against placeholder or invalid IDs
+        if video_id == "example_vid" or len(video_id) != 11:
+            return match.group(0)
+            
         return (
             f'\n\n<iframe width="100%" height="280" '
             f'src="https://www.youtube-nocookie.com/embed/{video_id}" '
@@ -112,8 +117,10 @@ def format_video_previews(text):
             f'[▶ Watch video on YouTube](https://www.youtube.com/watch?v={video_id})\n\n'
         )
 
+    # Convert YouTube URLs to embedded players
     text = re.sub(youtube_pattern, yt_replacement, text)
     
+    # Direct MP4 / WebM / Ogg video links
     mp4_pattern = r'(https?://\S+\.(?:mp4|webm|ogg))'
     text = re.sub(
         mp4_pattern, 
@@ -330,7 +337,7 @@ body, .gradio-container, gradio-app {
 }
 """
 
-# Customizable Starter Prompts (Edit these text strings to change your starter cards)
+# Customizable Starter Prompts
 starter_examples = [
     "How can I manage stress during busy weeks?",
     "What are some simple breathing exercises for anxiety?",
@@ -340,14 +347,14 @@ starter_examples = [
 
 with gr.Blocks(css=custom_css) as app:
     gr.HTML("<h1 class='buddyfit-header'>BuddyFit</h1>")
-    
+        
     # Markdown "About Me" box right below the title with white background & pastel mint text
     gr.Markdown(
         "Welcome to **BuddyFit**! I am your supportive mental health chatbot! "
         "Feel free to ask me questions about mental health, coping strategies, or any physical exercises that you might want to do.",
         elem_classes="about-me-box"
     )
-    
+        
     with gr.Tab("Mental Health Assistant"):
         custom_chatbot = gr.Chatbot(sanitize_html=False)
         gr.ChatInterface(
@@ -355,7 +362,7 @@ with gr.Blocks(css=custom_css) as app:
             chatbot=custom_chatbot,
             examples=starter_examples
         )
-        
+            
     with gr.Tab("Call a Hotline", elem_id="hotline-tab"): 
         gr.Markdown("## Helpline & Resource Directory")
         dropdown = gr.Dropdown(
