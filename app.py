@@ -363,8 +363,8 @@ with gr.Blocks(css=custom_css) as app:
         custom_chatbot = gr.Chatbot(sanitize_html=False, elem_id="main-chatbot", layout="bubble")
         gr.ChatInterface(
             fn=respond,
-            chatbot=custom_chatbot
-           #examples=starter_examples
+            chatbot=custom_chatbot,
+           examples=starter_examples
         )
             
     with gr.Tab("Call a Hotline", elem_id="hotline-tab"): 
